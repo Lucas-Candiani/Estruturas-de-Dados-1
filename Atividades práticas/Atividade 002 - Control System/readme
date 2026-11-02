@@ -4,8 +4,7 @@ Código desenvolvido em linguagem C para a disciplina de Estruturas de Dados I. 
 O código simula um sistema empresarial para controle de catálago de produtos, com o objetivo de aprofundar conhecimentos e entender como a organização dos dados influencia diretamente 
 a eficiência das operações de ordenação e busca.
 
-|========(lógica de criação do código a partir da linha: 177 )==============|
-
+===============================(Resposta das perguntas e lógica de criação a partir da linha 177) =========================================================
 Contexto: 
 "Uma empresa deseja desenvolver um pequeno sistema para controlar seu catálogo de produtos.
 Atualmente, os produtos são armazenados sem uma ordenação específica, o que dificulta a
@@ -173,6 +172,7 @@ Os itens abaixo são opcionais e poderão ser utilizados como extensão do proje
 6. Medir também o tempo de execução dos algoritmos.
 7. Gerar automaticamente conjuntos maiores de produtos para experimentos.
 "
+================================================================================================================================
 
 Resposta das perguntas:
 1. Qual algoritmo apresentou menos comparações quando os dados já estavam ordenados?
@@ -242,7 +242,61 @@ dele é essa de todas as formas. E as movimentações foram iguais, pois ele pre
 As comparações provam a teoria. Se você não sabe como vai estar o vetor (desordenado) o melhor é o merge, que ganha de ambos em comparações e movimentações no caso invertido.  
 E computacionalmente falando o merge foi superior no ultimo caso, visto que comparou menos.
 
+================================================================================================================================
 
-              
+Desenvolvi a função Menu para imprimir na tela as opções.
+Para que o menu ficasse em looping, utilizei o Do While na função main, isto permite que todo o código seja executado antes de verificar se a opção escolhida foi o 0 (valor que encerra o programa)
+como todos os laços podem ter o mesmo funcionamento ao utilizar lógica, escolhi este por familiaridade e por já ter utilizado em outros trabalhos.
+
+Em seguida, utilizei um switch case na main como estrutura pro código. Em trabalhos anteriores já havia utilizado e tenho mais familiaridade com ele. 
+
+No desenvolvimento da função "cadastro de produto" a parte mais complexa seria a validação do código. Como o usuário pode escolher qualquer código, é necessário verificar se ele já existe, então 
+criei uma função auxiliar "valida_código" que varre sequencialmente o vetor produtos comparando se produto[].codigo == codigo_procurado e devolve 1 se encontrar.
+
+Para a coleta do nome e da categoria utilizei fgets que consegue armazenar o \n dentro da string e depois eu substituo o \n pelo \0.
+
+Para a função de listar_produtos utilizei um cabeçalho fixo que deixa a listagem bonita.
+
+A função para busca sequencial apenas adaptei o código estudado em aula, o tradicional de busca sequencial para suportar a busca com vetor de structs.
+
+Para a busca sequencial por nome, desenvolvi uma função auxiliar que verifica letra por letra do produto.nome e do nome_procurado em minusculo, para que se o usuário digite o nome em minusculo ou maiusculo encontre
+da mesma forma. 
+
+A binária só pode funcionar após alguma ordenação já ter sido realizada, então na própria main eu verifico antes de chamar a função.
+Para isso, observei a sugestão de criar ordenado_por_codigo == 0 e após ordenar colocar 1. Contudo, eu não consegui compreender como isso solucionaria 100% do problema, 
+como a busca deve ocorrer no vetor que esta ordenado, ao mudar ordena_por_codigo para 1, eu continuaria sem saber qual dos 4 algoritmos foi chamado e por consequência qual dos 4
+vetores auxiliares ordenado. Após as aulas de ponteiro sei que teria como solucionar isso, mas preferi manter minha ideia simples de ordenado_por_codigo = 1 para o selection, 2 para o insertion
+3 para o bubble e 4 para o merge. 
+Na função eu também adaptei o código visto em aula para suportar vetores de structs, dei preferência por utilizar o iterativo como precaução para não criar grandes pilhas na memória.  
+
+O selection sort foi desenvolvido também em cima do código visto em aula mas com a mudança para trabalhar com vetores de structs. Para as trocas utilizei a função sugerida. 
+
+No insertion sort criei um produto temporário onde guardo a struct atual e uso ele para comparar com o restante do vetor. Se o produto[].codigo > produto temporário... desloca-se todo o vetor para
+o lado, e abre uma lacuna... onde mais tarde vai ser inserido o menor dos codigos do vetor. Como acontece nas animações de insertion. 
+
+Adicionei a flag de controle no bubble sort, que faz o código se tornar adaptativo. Se na varredura, o trocou não recebe 1 (não ocorre)
+é perceptivel que o vetor já está ordenado, então break para encerrar.
+
+Para o merge sort criei um ponteiro de produto temporário com malloc para ser o vetor auxiliar. Onde fica guardado as comparações de forma
+ordenada, e no fim ele é copiado para o vetor principal
+
+A opção 12 do switch case - Comparação de algoritmos de ordenação foi a unica que resolvi fazer não modularizada.
+Eu preciso verificar se os vetores já foram ordenados, senão, eu ordeno-os temporáriamente para obter as estatisticas e depois 
+restauro os dados desordenados do início. Se isso fosse realizado dentro de uma função, eu precisaria passar como parâmetro
+tanto o vetor auxiliar de cada função, quanto o vetor produtos[] original + as estatísticas de cada algoritmo. 
+Em aula dialogamos sobre resolver esse problema fazendo a copia do vetor original para o temporário diretamente
+dentro das funções de ordenação, mas para isso eu teria que passar como parâmetro também o vetor original para os 4 algoritmos
+então resolvi manter não modularizado. 
+
+Para a comparação de algoritmos de busca eu precisava verificar se o vetor já havia side ordenado para fazer a busca binária
+em caso negativo, eu também ordenaria-o e depois restauraria ele com os valores inicias. Para isso usei um ponteiro para apontar qual
+vetor auxiliar de algoritmo já estava ordenado e enviava-o para a função comparar. 
+
+Como a função de listar_estoque podia ser sequencial, fiz um código com for bem simples que já resolveu o problema. 
+
+Por fim, fiz as duas funções extras de Salvar e Carregar produtos externamente, para conhecer como elas funcionam (nunca havia 
+desenvolvido) e também para facilitar os testes... eu importava o arquivo ordenado, quase ordenado e invertido direto do arquivo.txt e
+realizava os testes para responder as perguntas. 
+
    
 
