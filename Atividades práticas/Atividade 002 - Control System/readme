@@ -1,1 +1,248 @@
+Aluno: Lucas Candiani
+Código desenvolvido em linguagem C para a disciplina de Estruturas de Dados I. Para compila-lo, utilize um Ambiente de Desenvolvimento e um compilador de C (utilizei o GCC).
+
+O código simula um sistema empresarial para controle de catálago de produtos, com o objetivo de aprofundar conhecimentos e entender como a organização dos dados influencia diretamente 
+a eficiência das operações de ordenação e busca.
+
+|========(lógica de criação do código a partir da linha: 177 )==============|
+
+Contexto: 
+"Uma empresa deseja desenvolver um pequeno sistema para controlar seu catálogo de produtos.
+Atualmente, os produtos são armazenados sem uma ordenação específica, o que dificulta a
+localização rápida de registros quando o volume de dados aumenta.
+Seu grupo (máximo 3 pessoas) deverá desenvolver, em linguagem C, um sistema capaz de:
+• armazenar informações sobre produtos utilizando struct;
+• realizar buscas sequenciais;
+• ordenar os produtos utilizando diferentes algoritmos;
+• realizar busca binária após a ordenação;
+• comparar o comportamento dos diferentes algoritmos de ordenação;
+• comparar busca sequencial e busca binária;
+• apresentar relatórios sobre os produtos cadastrados.
+
+2. Estrutura dos dados
+Cada produto deverá possuir, no mínimo, as seguintes informações:
+• código numérico único;
+• nome;
+• categoria;
+• preço;
+• quantidade disponível em estoque.
+
+Utilize obrigatoriamente uma estrutura semelhante a:
+typedef struct {
+int codigo;
+char nome[60];
+char categoria[30];
+float preco;
+int estoque;
+} Produto;
+
+#define MAX_PRODUTOS 500
+Produto produtos[MAX_PRODUTOS];
+int quantidade = 0;
+
+3. Dados iniciais
+O sistema deverá possuir pelo menos 15 produtos para testes.
+
+4. Menu principal
+O programa deverá apresentar continuamente um menu.
+
+5. Funcionalidades obrigatórias
+5.1. Cadastro de produtos
+
+ERRO se o codigo de produto ja estiver cadastrado.
+5.2. Listagem
+
+6. Busca sequencial
+6.1. Busca sequencial por nome
+
+7. Algoritmos de ordenação para o produto[].código
+1. Selection Sort;
+2. Insertion Sort;
+3. Bubble Sort;
+4. Merge Sort.
+
+8. Busca binária
+Depois que os produtos estiverem ordenados por código, o sistema deverá permitir busca binária.
+
+8.1. Pré-condição
+A busca binária somente poderá ser executada quando o vetor estiver ordenado por código.
+
+9. Ordenação por preço
+O grupo poderá escolher um dos quatro algoritmos implementados para realizar essa
+operação. -> ESCOLHI O MERGE SORT 
+
+10. Estatísticas dos algoritmos
+Cada algoritmo de ordenação deverá registrar:
+• número de comparações;
+• número de movimentações ou trocas.
+
+11. Comparação entre algoritmos de ordenação
+O programa deverá permitir executar os quatro algoritmos sobre a mesma configuração
+inicial dos dados.
+Para isso, antes de ordenar, crie cópias do vetor original.
+
+12. Comparação entre busca sequencial e binária
+
+12.1. Experimento obrigatório
+Escolha pelo menos três situações:
+1. produto localizado próximo ao início do vetor;
+2. produto localizado próximo ao final;
+3. produto inexistente.
+
+13. Relatório de estoque baixo
+
+14. Organização sugerida do programa
+Sugestão de declarações de funções. 
+
+15. Função para troca de produtos
+
+16. Restrições
+Não será permitido utilizar funções prontas que substituam os algoritmos solicitados.
+pelo próprio grupo.
+É permitido utilizar funções da biblioteca de strings. 
+
+17. Casos mínimos de teste
+O programa será testado pelo professor utilizando diferentes conjuntos de dados.
+Teste 1 – Busca no início
+Vetor ordenado por código.
+Buscar um produto localizado próximo ao início.
+Resultado esperado:
+• busca sequencial encontra o produto;
+• busca binária encontra o mesmo produto;
+• índices retornados devem representar o mesmo registro.
+
+Teste 2 – Busca no final
+Buscar um código localizado próximo ao final do vetor.
+Comparar a quantidade de comparações das duas buscas.
+
+Teste 3 – Produto inexistente
+
+Teste 4 – Valores repetidos
+Os códigos serão únicos, mas poderão existir:
+• preços iguais;
+• nomes semelhantes;
+• categorias iguais;
+• quantidades iguais em estoque.
+
+Teste 5 – Vetor já ordenado
+Teste os quatro algoritmos com produtos previamente ordenados por código.
+Registre as estatísticas.
+
+Teste 6 – Vetor em ordem inversa
+
+18. Perguntas para análise
+Além do programa, o grupo deverá responder brevemente:
+1. Qual algoritmo apresentou menos comparações quando os dados já estavam ordenados?
+2. Qual algoritmo apresentou maior diferença entre entrada ordenada e entrada invertida?
+3. O Selection Sort alterou significativamente seu número de comparações entre os diferentes
+cenários? Explique.
+4. Em quais situações a busca sequencial pode localizar um elemento utilizando poucas compa-
+rações?
+5. Por que a busca binária exige que o vetor esteja ordenado?
+6. Por que inserir um novo produto pode invalidar a possibilidade de realizar imediatamente
+uma busca binária?
+7. Qual foi a principal diferença observada entre Bubble Sort, Insertion Sort e Merge Sort?
+
+19. Entrega:
+A entrega deverá conter:
+1. código-fonte completo (pode estar no github);
+2. arquivo principal main.c;
+3. demais arquivos, caso o grupo tenha modularizado a solução;
+4. arquivo README.txt ou README.md;
+5. respostas das perguntas de análise;
+6. identificação dos integrantes.
+
+21. Defesa da implementação
+Após a entrega, poderá ser realizada uma pequena defesa individual.
+O professor poderá solicitar, por exemplo:
+• explicar uma função escolhida aleatoriamente;
+• identificar o caso-base do Merge Sort;
+• explicar por que determinada busca binária funciona;
+• modificar o critério de ordenação;
+• prever o resultado de uma execução;
+• corrigir uma pequena falha introduzida no código;
+• explicar uma das estatísticas produzidas pelo programa.
+
+22. Desafios opcionais - não serão pontuados
+Os itens abaixo são opcionais e poderão ser utilizados como extensão do projeto.
+1. Carregar os produtos a partir de um arquivo texto.
+2. Salvar os produtos em arquivo ao encerrar o programa.
+3. Permitir ordenação alfabética por nome.
+144. Permitir ordenação por estoque.
+5. Implementar busca binária por nome após ordenação alfabética.
+6. Medir também o tempo de execução dos algoritmos.
+7. Gerar automaticamente conjuntos maiores de produtos para experimentos.
+"
+
+Resposta das perguntas:
+1. Qual algoritmo apresentou menos comparações quando os dados já estavam ordenados?
+
+Quando o vetor de produtos importados já estava ordenado, tanto o Insertion quanto o Bubble Sort ficaram com 14 comparações. 
+Algoritmo / Comparações / Movimentações
+Selection / 105         / 0
+Insertion / 14          / 28
+Bubble    / 14          / 0
+Merge     / 31          / 118
+
+
+2. Qual algoritmo apresentou maior diferença entre entrada ordenada e entrada invertida?
+Com total certeza foi o Bubble Sort, ele sofreu um grandissimo aumento tanto nas comparações quanto nas movimentações
+de 14 comparaçoes passou para 105 e de 0 movimentações para 312. O que faz muito sentido, visto que ordenado, a flag de controle encerra
+a comparação após passar por todo o vetor, e não há necessidade de nenhuma movimentação. Já no inverso é o contrário, o algoritmo precisa levar
+o maior valor para o final toda vez, exigindo capacidade máxima dele.
+
+```text
+Ordenado :                           | Invertido
+Algoritmo / Comparações / Movimentações | Algoritmo / Comparações / Movimentações
+Selection / 105         / 0          | Selection / 105         / 24
+Insertion / 14          / 28         | Insertion / 105         / 132
+Bubble    / 14          / 0          | Bubble    / 105         / 312
+Merge     / 31          / 118        | Merge     / 28          / 118
+```
+
+3. O Selection Sort alterou significativamente seu número de comparações entre os diferentes
+cenários? Explique.
+
+Quando exposto a um vetor desordenado aleatoriamente, o Selection ficou com 105 comparaçoes e 42 movimentações
+com vetor ordenado, ele ficou com 105 comparações e 0 movimentações e com o vetor invertido: 105 comparações e 24 movimentações
+
+Note que o número de comparações foram iguais nos 3 casos, isso se dá porque o algoritmo não é adaptativo. Adaptatividade é o ato do algoritmo encerrar
+as comparações ao identificar que o vetor já esta ordenado, portanto, independente da ordenação estar completa o algoritmo vai comparar até o fim do vetor para checar
+totalmente a ordenação.
+
+4. Em quais situações a busca sequencial pode localizar um elemento utilizando poucas compa-
+rações?
+
+Ela pode localizar com poucas comparações nos casos onde o elemento buscado está no início do vetor. Ou por ele ter sido propositalmente inserido primeiro, ou por o vetor ter
+sido ordenado de uma forma que favoreça aquele elemente a estar próximo ao inicio do vetor.
+
+5. Por que a busca binária exige que o vetor esteja ordenado?
+
+A busca binária exige a ordenação do vetor para o funcionamento correto do algoritmo. O algoritmo compara se o elemente do meio é igual ao valor procurado... se falha, ele compara se
+o valor procurado é menor ou maior que o meio, em seguida ele vai eliminar a metade indesejada e continuar a busca (repetindo as comparações com o meio) naquela outra metade. Se os
+dados não estiverem ordenados, o algoritmo até poderia encontrar, por pura sorte, o elemento buscado. Contudo, como o vetor não está ordenado, o "meio" não é um ponto de referência 
+confiável para deduzir se o valor procurado está acima, ou abaixo dele... 
+Em suma, o código poderia encontrar, mas muito provavelmente ele chegaria ao final das analises e afirmaria que a chave de busca não está no vetor, por mais que talvez estivesse, mas 
+na região contrária a de busca.
+
+6. Por que inserir um novo produto pode invalidar a possibilidade de realizar imediatamente
+uma busca binária?
+
+A ordem do código é sequencial, portanto, imagine que eu acabei de ordenar um vetor... em seguida, eu adiciono um novo produto. Esta ação vai inserir o novo produto no final
+do vetor que eu acabei de ordenar. Logo, o vetor deixa de estar ordenado.
+Como a busca binária só funciona em vetores ordenados, essa pequena mudança além de alterar o valor que estaria no meio, também impossibilitaria de encontrar o novo produto adicionado. 
+
+7. Qual foi a principal diferença observada entre Bubble Sort, Insertion Sort e Merge Sort?
+
+O Bubble e o Insertion tiveram a mesma quantidade de comparações tanto no vetor ordenado quanto no invertido, provavelmente por serem da ordem de n^2.
+A Flag de controle deu vantagem para o Bubble sort quando o vetor estava ordenado, não precisando fazer nenhuma movimentação. Contudo, no invertido, o Insertion
+teve vantagem por não precisar "borbulhar" o maior valor toda hora até o final, e depois voltar comparando os outros, ele faz isso de forma direta.
+E o merge teve 31 comparações no vetor ordenado e 28 no vetor invertido, o que prova aquele conceito dele ser n Log n independentemente da forma que recebe o vetor. A complexidade 
+dele é essa de todas as formas. E as movimentações foram iguais, pois ele precisa "quebrar" o vetor e depois voltar reconstruindo diversas vezes. 
+As comparações provam a teoria. Se você não sabe como vai estar o vetor (desordenado) o melhor é o merge, que ganha de ambos em comparações e movimentações no caso invertido.  
+E computacionalmente falando o merge foi superior no ultimo caso, visto que comparou menos.
+
+
+              
+   
 
